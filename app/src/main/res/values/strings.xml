@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Anıt Rehberi</string>
+    <string name="ust_baslik">TARİHİ ANIT TANIMA</string>
+    <string name="ana_baslik">Hangi anıtın önündesin?</string>
+    <string name="ana_aciklama">Bir fotoğraf çek ya da galeriden seç. Anıtı tanıyalım, sen de hikâyesini keşfet.</string>
+    <string name="fotograf_cek">Fotoğraf çek</string>
+    <string name="galeriden_sec">Galeriden seç</string>
+    <string name="anitlar_baslik">Tanıyabildiğim anıtlar</string>
+    <string name="anitlar_aciklama">Bir anıta dokunarak detaylarını keşfet</string>
+    <string name="yakinda">Bu özellik yakında eklenecek</string>
+    <string name="sehir_donem">%1$s · %2$s</string>
 </resources>

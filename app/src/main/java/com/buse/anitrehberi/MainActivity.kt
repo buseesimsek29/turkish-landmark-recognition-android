@@ -1,24 +1,40 @@
 package com.buse.anitrehberi
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import com.buse.anitrehberi.databinding.ActivityMainBinding
+import com.buse.anitrehberi.veri.AnitDeposu
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var baglama: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-
-        val anitlar = com.buse.anitrehberi.veri.AnitDeposu.tumAnitlar(this)
-        android.widget.Toast.makeText(this, "${anitlar.size} anıt yüklendi: ${anitlar.joinToString { it.ad }}", android.widget.Toast.LENGTH_LONG).show()
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+        baglama = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(baglama.root)
+        ViewCompat.setOnApplyWindowInsetsListener(baglama.root) { v, insets ->
+            val sistem = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(sistem.left, sistem.top, sistem.right, sistem.bottom)
             insets
+        }
+
+        baglama.rvAnitlar.layoutManager = GridLayoutManager(this, 2)
+        baglama.rvAnitlar.adapter = AnitAdapter(AnitDeposu.tumAnitlar(this)) { anit ->
+            Toast.makeText(this, anit.ad, Toast.LENGTH_SHORT).show()
+        }
+
+        baglama.btnKamera.setOnClickListener {
+            Toast.makeText(this, R.string.yakinda, Toast.LENGTH_SHORT).show()
+        }
+        baglama.btnGaleri.setOnClickListener {
+            Toast.makeText(this, R.string.yakinda, Toast.LENGTH_SHORT).show()
         }
     }
 }
