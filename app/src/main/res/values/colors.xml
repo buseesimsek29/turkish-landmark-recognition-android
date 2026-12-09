@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="zemin">#FFF4F0E8</color>
+    <color name="kart">#FFFFFFFF</color>
+    <color name="murekkep">#FF1B1A17</color>
+    <color name="ikincil">#FF5E5A52</color>
+    <color name="cizgi">#FFE3DCCF</color>
+    <color name="vurgu">#FF0E5A61</color>
+    <color name="vurgu_acik">#FFE1EEEE</color>
+    <color name="uyari">#FFA8461F</color>
+    <color name="uyari_acik">#FFF6E4DA</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
