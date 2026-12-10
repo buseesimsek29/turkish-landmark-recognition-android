@@ -1,0 +1,196 @@
+package com.buse.anitrehberi
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
+import com.buse.anitrehberi.databinding.ActivityDetayBinding
+import com.buse.anitrehberi.databinding.ItemBilgiBinding
+import com.buse.anitrehberi.databinding.ItemOzellikBinding
+import com.buse.anitrehberi.databinding.ItemTarihceBinding
+import com.buse.anitrehberi.veri.Anit
+import com.buse.anitrehberi.veri.AnitDeposu
+import com.google.android.material.tabs.TabLayout
+import java.util.Locale
+
+class DetayActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
+
+    private lateinit var baglama: ActivityDetayBinding
+    private lateinit var anit: Anit
+    private var konusucu: TextToSpeech? = null
+    private var sesHazir = false
+    private val turkce = Locale.forLanguageTag("tr-TR")
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        baglama = ActivityDetayBinding.inflate(layoutInflater)
+        setContentView(baglama.root)
+        ViewCompat.setOnApplyWindowInsetsListener(baglama.root) { v, insets ->
+            val sistem = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(sistem.left, 0, sistem.right, sistem.bottom)
+            baglama.btnGeri.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = sistem.top + dp(12)
+            }
+            insets
+        }
+
+        val bulunan = intent.getStringExtra(EXTRA_KOD)?.let { AnitDeposu.anit(this, it) }
+        if (bulunan == null) {
+            finish()
+            return
+        }
+        anit = bulunan
+
+        anitiGoster()
+        sekmeleriKur()
+
+        baglama.btnGeri.setOnClickListener { finish() }
+        baglama.btnHarita.setOnClickListener { haritadaAc() }
+        baglama.btnSesli.setOnClickListener { sesliOku() }
+
+        konusucu = TextToSpeech(this, this)
+    }
+
+    private fun anitiGoster() {
+        baglama.ivFoto.setImageBitmap(AnitDeposu.kapakFotografi(this, anit.kod))
+        baglama.tvYer.text = getString(R.string.sehir_donem, anit.yer, anit.donem)
+        baglama.tvAd.text = anit.ad
+        baglama.tvOzet.text = anit.ozet
+        bilgileriGoster()
+
+        baglama.llGenel.removeAllViews()
+        anit.genel.forEach { baglama.llGenel.addView(paragrafOlustur(it)) }
+        baglama.tvIlginc.text = anit.ilginc
+
+        baglama.panelTarihce.removeAllViews()
+        anit.tarihce.forEachIndexed { i, olay ->
+            val b = ItemTarihceBinding.inflate(layoutInflater, baglama.panelTarihce, false)
+            b.tvYil.text = olay.yil
+            b.tvBaslik.text = olay.baslik
+            b.tvMetin.text = olay.metin
+            if (i == anit.tarihce.lastIndex) b.cizgi.visibility = View.INVISIBLE
+            baglama.panelTarihce.addView(b.root)
+        }
+
+        baglama.tvMimari.text = anit.mimariMetin
+        baglama.llOzellikler.removeAllViews()
+        anit.mimariOzellikler.forEachIndexed { i, ozellik ->
+            val b = ItemOzellikBinding.inflate(layoutInflater, baglama.llOzellikler, false)
+            b.tvNo.text = String.format(Locale.ROOT, "%02d", i + 1)
+            b.tvBaslik.text = ozellik.baslik
+            b.tvMetin.text = ozellik.metin
+            baglama.llOzellikler.addView(b.root)
+        }
+    }
+
+    private fun bilgileriGoster() {
+        baglama.llBilgiler.removeAllViews()
+        anit.bilgiler.chunked(2).forEachIndexed { i, cift ->
+            val satir = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                if (i > 0) setPadding(0, dp(10), 0, 0)
+            }
+            cift.forEachIndexed { j, bilgi ->
+                val b = ItemBilgiBinding.inflate(layoutInflater, satir, false)
+                b.tvEtiket.text = bilgi.etiket.uppercase(turkce)
+                b.tvDeger.text = bilgi.deger
+                if (j == 1) b.root.updateLayoutParams<LinearLayout.LayoutParams> { marginStart = dp(10) }
+                satir.addView(b.root)
+            }
+            if (cift.size == 1) {
+                satir.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = dp(10) })
+            }
+            baglama.llBilgiler.addView(satir)
+        }
+    }
+
+    private fun paragrafOlustur(metin: String) = TextView(this).apply {
+        text = metin
+        textSize = 16f
+        setTextColor(ContextCompat.getColor(this@DetayActivity, R.color.murekkep))
+        setLineSpacing(0f, 1.25f)
+        setPadding(0, 0, 0, dp(14))
+    }
+
+    private fun sekmeleriKur() {
+        listOf(R.string.sekme_genel, R.string.sekme_tarihce, R.string.sekme_mimari).forEach {
+            baglama.tabLayout.addTab(baglama.tabLayout.newTab().setText(it))
+        }
+        baglama.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(sekme: TabLayout.Tab) = paneliGoster(sekme.position)
+            override fun onTabUnselected(sekme: TabLayout.Tab) {}
+            override fun onTabReselected(sekme: TabLayout.Tab) {}
+        })
+        paneliGoster(0)
+    }
+
+    private fun paneliGoster(konum: Int) {
+        baglama.panelGenel.visibility = if (konum == 0) View.VISIBLE else View.GONE
+        baglama.panelTarihce.visibility = if (konum == 1) View.VISIBLE else View.GONE
+        baglama.panelMimari.visibility = if (konum == 2) View.VISIBLE else View.GONE
+    }
+
+    private fun haritadaAc() {
+        val konum = "${anit.enlem},${anit.boylam}"
+        val harita = Intent(Intent.ACTION_VIEW, "geo:$konum?q=$konum(${anit.ad})".toUri())
+        try {
+            startActivity(harita)
+        } catch (e: ActivityNotFoundException) {
+            startActivity(Intent(Intent.ACTION_VIEW, "https://www.google.com/maps/search/?api=1&query=$konum".toUri()))
+        }
+    }
+
+    override fun onInit(durum: Int) {
+        if (durum != TextToSpeech.SUCCESS) return
+        val sonuc = konusucu?.setLanguage(turkce)
+        sesHazir = sonuc != TextToSpeech.LANG_MISSING_DATA && sonuc != TextToSpeech.LANG_NOT_SUPPORTED
+        konusucu?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String?) {}
+            override fun onDone(id: String?) = runOnUiThread { baglama.btnSesli.setText(R.string.sesli_dinle) }
+            @Deprecated("Deprecated in Java")
+            override fun onError(id: String?) {}
+        })
+    }
+
+    private fun sesliOku() {
+        val k = konusucu
+        if (!sesHazir || k == null) {
+            Toast.makeText(this, R.string.ses_yok, Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (k.isSpeaking) {
+            k.stop()
+            baglama.btnSesli.setText(R.string.sesli_dinle)
+            return
+        }
+        val metin = (listOf(anit.ad + ".", anit.ozet) + anit.genel).joinToString(" ")
+        k.speak(metin, TextToSpeech.QUEUE_FLUSH, null, "anit")
+        baglama.btnSesli.setText(R.string.durdur)
+    }
+
+    override fun onDestroy() {
+        konusucu?.stop()
+        konusucu?.shutdown()
+        super.onDestroy()
+    }
+
+    private fun dp(deger: Int) = (deger * resources.displayMetrics.density).toInt()
+
+    companion object {
+        const val EXTRA_KOD = "kod"
+    }
+}

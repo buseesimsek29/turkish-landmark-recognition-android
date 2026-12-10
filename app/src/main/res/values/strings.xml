@@ -9,4 +9,14 @@
     <string name="anitlar_aciklama">Bir anıta dokunarak detaylarını keşfet</string>
     <string name="yakinda">Bu özellik yakında eklenecek</string>
     <string name="sehir_donem">%1$s · %2$s</string>
+    <string name="geri">Geri</string>
+    <string name="kesif_modu">Keşif modu</string>
+    <string name="sesli_dinle">Sesli dinle</string>
+    <string name="durdur">Durdur</string>
+    <string name="haritada_ac">Haritada aç</string>
+    <string name="sekme_genel">Genel Bakış</string>
+    <string name="sekme_tarihce">Tarihçe</string>
+    <string name="sekme_mimari">Mimari</string>
+    <string name="biliyor_muydun">BİLİYOR MUYDUN?</string>
+    <string name="ses_yok">Bu cihazda Türkçe sesli okuma desteklenmiyor</string>
 </resources>

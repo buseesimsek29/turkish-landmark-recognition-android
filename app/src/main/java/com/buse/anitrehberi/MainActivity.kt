@@ -27,7 +27,7 @@ class MainActivity : AppCompatActivity() {
 
         baglama.rvAnitlar.layoutManager = GridLayoutManager(this, 2)
         baglama.rvAnitlar.adapter = AnitAdapter(AnitDeposu.tumAnitlar(this)) { anit ->
-            Toast.makeText(this, anit.ad, Toast.LENGTH_SHORT).show()
+            startActivity(android.content.Intent(this, DetayActivity::class.java).putExtra(DetayActivity.EXTRA_KOD, anit.kod))
         }
 
         baglama.btnKamera.setOnClickListener {
