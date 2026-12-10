@@ -19,4 +19,11 @@
     <string name="sekme_mimari">Mimari</string>
     <string name="biliyor_muydun">BİLİYOR MUYDUN?</string>
     <string name="ses_yok">Bu cihazda Türkçe sesli okuma desteklenmiyor</string>
+    <string name="tanindi">Anıt tanındı</string>
+    <string name="anit_bulunamadi">Anıt tanınamadı</string>
+    <string name="taninamadi_baslik">Bu fotoğrafta tanıdığım bir anıt yok</string>
+    <string name="taninamadi_aciklama">Fotoğraf, tanıyabildiğim 8 anıtın hiçbiriyle yeterince eşleşmedi. Şunları deneyebilirsin:\n\n• Anıtın tamamı kadrajda görünsün\n• Anıtı ön cepheden ve iyi ışıkta çek\n• Tanıyabildiğim 8 anıttan birinin fotoğrafını kullan</string>
+    <string name="yeni_foto">Yeni fotoğraf dene</string>
+    <string name="gorsel_okunamadi">Fotoğraf okunamadı</string>
+    <string name="kamera_yok">Kamera uygulaması bulunamadı</string>
 </resources>

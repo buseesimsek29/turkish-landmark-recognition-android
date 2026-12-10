@@ -89,6 +89,7 @@
                 android:orientation="vertical" />
 
             <LinearLayout
+                android:id="@+id/llEylemler"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -123,6 +124,21 @@
                     app:strokeColor="@color/murekkep"
                     app:strokeWidth="1.5dp" />
             </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnYeniFoto"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/vurgu"
+                android:text="@string/yeni_foto"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_kamera"
+                app:iconGravity="textStart"
+                app:iconTint="@color/white" />
         </LinearLayout>
 
         <com.google.android.material.tabs.TabLayout
@@ -137,6 +153,7 @@
             app:tabTextColor="@color/ikincil" />
 
         <View
+            android:id="@+id/cizgiSekme"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@color/cizgi" />

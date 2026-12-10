@@ -21,8 +21,10 @@ import com.buse.anitrehberi.databinding.ActivityDetayBinding
 import com.buse.anitrehberi.databinding.ItemBilgiBinding
 import com.buse.anitrehberi.databinding.ItemOzellikBinding
 import com.buse.anitrehberi.databinding.ItemTarihceBinding
+import com.buse.anitrehberi.tanima.Tanima
 import com.buse.anitrehberi.veri.Anit
 import com.buse.anitrehberi.veri.AnitDeposu
+import com.buse.anitrehberi.veri.GorselYukleyici
 import com.google.android.material.tabs.TabLayout
 import java.util.Locale
 
@@ -48,25 +50,67 @@ class DetayActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             insets
         }
 
-        val bulunan = intent.getStringExtra(EXTRA_KOD)?.let { AnitDeposu.anit(this, it) }
-        if (bulunan == null) {
-            finish()
-            return
-        }
-        anit = bulunan
-
-        anitiGoster()
-        sekmeleriKur()
-
         baglama.btnGeri.setOnClickListener { finish() }
+        baglama.btnYeniFoto.setOnClickListener { finish() }
         baglama.btnHarita.setOnClickListener { haritadaAc() }
         baglama.btnSesli.setOnClickListener { sesliOku() }
+        sekmeleriKur()
+
+        val fotoUri = intent.getStringExtra(EXTRA_FOTO)
+        if (fotoUri != null) {
+            fotografiIsle(fotoUri)
+        } else {
+            val bulunan = intent.getStringExtra(EXTRA_KOD)?.let { AnitDeposu.anit(this, it) }
+            if (bulunan == null) {
+                finish()
+                return
+            }
+            anit = bulunan
+            baglama.ivFoto.setImageBitmap(AnitDeposu.kapakFotografi(this, anit.kod))
+            anitiGoster()
+        }
 
         konusucu = TextToSpeech(this, this)
     }
 
+    private fun fotografiIsle(uriMetni: String) {
+        val foto = GorselYukleyici.yukle(this, uriMetni.toUri())
+        if (foto == null) {
+            Toast.makeText(this, R.string.gorsel_okunamadi, Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+        baglama.ivFoto.setImageBitmap(foto)
+
+        val bulunan = Tanima.tani(this, foto)?.let { AnitDeposu.anit(this, it) }
+        if (bulunan == null) {
+            taninamadiGoster()
+            return
+        }
+        anit = bulunan
+        anitiGoster()
+        rozetAyarla(R.string.tanindi, R.drawable.arka_rozet_iyi, R.color.vurgu)
+    }
+
+    private fun taninamadiGoster() {
+        rozetAyarla(R.string.anit_bulunamadi, R.drawable.arka_rozet_uyari, R.color.uyari)
+        baglama.tvYer.visibility = View.GONE
+        baglama.tvAd.setText(R.string.taninamadi_baslik)
+        baglama.tvOzet.setText(R.string.taninamadi_aciklama)
+        listOf(
+            baglama.llBilgiler, baglama.llEylemler, baglama.tabLayout, baglama.cizgiSekme,
+            baglama.panelGenel, baglama.panelTarihce, baglama.panelMimari
+        ).forEach { it.visibility = View.GONE }
+        baglama.btnYeniFoto.visibility = View.VISIBLE
+    }
+
+    private fun rozetAyarla(metin: Int, arkaPlan: Int, renk: Int) {
+        baglama.tvRozet.setText(metin)
+        baglama.tvRozet.setBackgroundResource(arkaPlan)
+        baglama.tvRozet.setTextColor(ContextCompat.getColor(this, renk))
+    }
+
     private fun anitiGoster() {
-        baglama.ivFoto.setImageBitmap(AnitDeposu.kapakFotografi(this, anit.kod))
         baglama.tvYer.text = getString(R.string.sehir_donem, anit.yer, anit.donem)
         baglama.tvAd.text = anit.ad
         baglama.tvOzet.text = anit.ozet
@@ -131,7 +175,10 @@ class DetayActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             baglama.tabLayout.addTab(baglama.tabLayout.newTab().setText(it))
         }
         baglama.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(sekme: TabLayout.Tab) = paneliGoster(sekme.position)
+            override fun onTabSelected(sekme: TabLayout.Tab) {
+                paneliGoster(sekme.position)
+                baglama.root.post { baglama.root.smoothScrollTo(0, baglama.tabLayout.top) }
+            }
             override fun onTabUnselected(sekme: TabLayout.Tab) {}
             override fun onTabReselected(sekme: TabLayout.Tab) {}
         })
@@ -192,5 +239,6 @@ class DetayActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     companion object {
         const val EXTRA_KOD = "kod"
+        const val EXTRA_FOTO = "foto"
     }
 }
