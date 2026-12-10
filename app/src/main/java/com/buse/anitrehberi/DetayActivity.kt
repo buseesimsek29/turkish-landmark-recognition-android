@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -81,31 +82,62 @@ class DetayActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             return
         }
         baglama.ivFoto.setImageBitmap(foto)
+        incelemeGoster()
 
-        val bulunan = Tanima.tani(this, foto)?.let { AnitDeposu.anit(this, it) }
-        if (bulunan == null) {
-            taninamadiGoster()
-            return
-        }
-        anit = bulunan
+        Thread {
+            val sonuc = try {
+                Tanima.tani(applicationContext, foto)
+            } catch (e: Exception) {
+                Log.e("Tanima", "hata", e)
+                null
+            }
+            val bulunan = sonuc?.let { AnitDeposu.anit(applicationContext, it.kod) }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                baglama.ilerleme.visibility = View.GONE
+                if (sonuc == null || bulunan == null) {
+                    taninamadiGoster()
+                } else {
+                    anit = bulunan
+                    tanindiGoster(sonuc.inlier)
+                }
+            }
+        }.start()
+    }
+
+    private fun icerikParcalari(): List<View> = listOf(
+        baglama.tvYer, baglama.llBilgiler, baglama.llEylemler, baglama.tabLayout, baglama.cizgiSekme
+    )
+
+    private fun paneller(): List<View> = listOf(
+        baglama.panelGenel, baglama.panelTarihce, baglama.panelMimari
+    )
+
+    private fun incelemeGoster() {
+        rozetAyarla(getString(R.string.inceleniyor), R.drawable.arka_rozet, R.color.ikincil)
+        baglama.tvAd.setText(R.string.inceleniyor_baslik)
+        baglama.tvOzet.setText(R.string.inceleniyor_aciklama)
+        (icerikParcalari() + paneller()).forEach { it.visibility = View.GONE }
+        baglama.ilerleme.visibility = View.VISIBLE
+    }
+
+    private fun tanindiGoster(inlier: Int) {
+        rozetAyarla(getString(R.string.tanindi_puan, inlier), R.drawable.arka_rozet_iyi, R.color.vurgu)
+        icerikParcalari().forEach { it.visibility = View.VISIBLE }
         anitiGoster()
-        rozetAyarla(R.string.tanindi, R.drawable.arka_rozet_iyi, R.color.vurgu)
+        paneliGoster(baglama.tabLayout.selectedTabPosition)
     }
 
     private fun taninamadiGoster() {
-        rozetAyarla(R.string.anit_bulunamadi, R.drawable.arka_rozet_uyari, R.color.uyari)
-        baglama.tvYer.visibility = View.GONE
+        rozetAyarla(getString(R.string.anit_bulunamadi), R.drawable.arka_rozet_uyari, R.color.uyari)
         baglama.tvAd.setText(R.string.taninamadi_baslik)
         baglama.tvOzet.setText(R.string.taninamadi_aciklama)
-        listOf(
-            baglama.llBilgiler, baglama.llEylemler, baglama.tabLayout, baglama.cizgiSekme,
-            baglama.panelGenel, baglama.panelTarihce, baglama.panelMimari
-        ).forEach { it.visibility = View.GONE }
+        (icerikParcalari() + paneller()).forEach { it.visibility = View.GONE }
         baglama.btnYeniFoto.visibility = View.VISIBLE
     }
 
-    private fun rozetAyarla(metin: Int, arkaPlan: Int, renk: Int) {
-        baglama.tvRozet.setText(metin)
+    private fun rozetAyarla(metin: String, arkaPlan: Int, renk: Int) {
+        baglama.tvRozet.text = metin
         baglama.tvRozet.setBackgroundResource(arkaPlan)
         baglama.tvRozet.setTextColor(ContextCompat.getColor(this, renk))
     }
