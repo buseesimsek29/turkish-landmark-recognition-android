@@ -25,6 +25,7 @@ import com.buse.anitrehberi.databinding.ItemTarihceBinding
 import com.buse.anitrehberi.tanima.Tanima
 import com.buse.anitrehberi.veri.Anit
 import com.buse.anitrehberi.veri.AnitDeposu
+import com.buse.anitrehberi.veri.GecmisDeposu
 import com.buse.anitrehberi.veri.GorselYukleyici
 import com.google.android.material.tabs.TabLayout
 import java.util.Locale
@@ -92,6 +93,11 @@ class DetayActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 null
             }
             val bulunan = sonuc?.let { AnitDeposu.anit(applicationContext, it.kod) }
+            try {
+                GecmisDeposu.kaydet(applicationContext, foto, bulunan?.kod, sonuc?.inlier ?: 0)
+            } catch (e: Exception) {
+                Log.e("Tanima", "kayit", e)
+            }
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 baglama.ilerleme.visibility = View.GONE

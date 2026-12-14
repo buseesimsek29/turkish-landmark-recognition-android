@@ -51,6 +51,9 @@ class MainActivity : AppCompatActivity() {
         baglama.btnGaleri.setOnClickListener {
             galeriSecici.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
+        baglama.btnGecmis.setOnClickListener {
+            startActivity(Intent(this, GecmisActivity::class.java))
+        }
     }
 
     private fun kamerayiAc() {

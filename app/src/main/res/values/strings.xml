@@ -29,4 +29,16 @@
     <string name="yeni_foto">Yeni fotoğraf dene</string>
     <string name="gorsel_okunamadi">Fotoğraf okunamadı</string>
     <string name="kamera_yok">Kamera uygulaması bulunamadı</string>
+    <string name="gecmis">Geçmiş</string>
+    <string name="gecmis_aciklama">İncelediğin fotoğraflar. Silmek için kayda basılı tut.</string>
+    <string name="gecmis_bos">Henüz fotoğraf incelemedin.\nİncelediğin her fotoğraf burada listelenecek.</string>
+    <string name="tumunu_sil">Tümünü sil</string>
+    <string name="taninamadi_kayit">Tanınamadı</string>
+    <string name="eslesme_sayisi">%1$d eşleşme</string>
+    <string name="hepsini_sil_baslik">Geçmiş silinsin mi?</string>
+    <string name="hepsini_sil_metin">Bütün kayıtlar ve fotoğrafları silinecek.</string>
+    <string name="kaydi_sil_baslik">Bu kayıt silinsin mi?</string>
+    <string name="sil">Sil</string>
+    <string name="vazgec">Vazgeç</string>
+
 </resources>
