@@ -279,5 +279,145 @@
         {"baslik": "Konum", "metin": "Vadiye hâkim sarp kayalık, manastırı hem korunaklı hem de etkileyici kılar."}
       ]
     }
+  },
+  "dolmabahce": {
+    "ad": "Dolmabahçe Sarayı",
+    "sehir": "İstanbul",
+    "yer": "Vişnezade, Beşiktaş, İstanbul",
+    "donem": "1843–1856",
+    "koordinat": [41.0391, 29.0002],
+    "ozet": "Sultan Abdülmecid'in yaptırdığı, Boğaz kıyısı boyunca uzanan ve Avrupa saray üslubunu Osmanlı geleneğiyle birleştiren saray. Osmanlı'nın 19. yüzyıldaki değişiminin simgesidir.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "1843–1856"},
+      {"etiket": "Mimarlar", "deger": "Garabet ve Nigoğos Balyan"},
+      {"etiket": "Bölümler", "deger": "285 oda, 44 salon"},
+      {"etiket": "Bugün", "deger": "Müze"}
+    ],
+    "genel": [
+      "Dolmabahçe Sarayı, eski Beşiktaş sahil sarayının yerine inşa edilmiş ve 1856'da açılmıştır. Topkapı Sarayı'ndan sonra Osmanlı padişahlarının yönetim merkezi olmuş, devletin Batı'ya yönelişini mimarisiyle de göstermiştir.",
+      "Saray; selamlık, harem ve aralarındaki görkemli Muayede Salonu'ndan oluşan ana yapı ile çevresindeki saat kulesi, cami ve köşklerden meydana gelir. Bugün Türkiye'nin en çok ziyaret edilen saray müzelerinden biridir."
+    ],
+    "ilginc": "Atatürk, 10 Kasım 1938'de saat 09.05'te bu sarayda hayatını kaybetti. Kaldığı odanın saati onun anısına 9.05'te durdurulmuştur.",
+    "tarihce": [
+      {"yil": "1843", "baslik": "İnşaatın başlaması", "metin": "Eski Beşiktaş Sarayı bölüm bölüm yıktırılarak yerine yeni sarayın yapımına başlandı."},
+      {"yil": "1852", "baslik": "Dev avize", "metin": "Muayede Salonu'nun büyük kristal avizesi İngiltere'ye sipariş edildi."},
+      {"yil": "1856", "baslik": "Açılış", "metin": "Saray 7 Haziran 1856'da açıldı ve padişahların yeni yönetim merkezi oldu."},
+      {"yil": "1924", "baslik": "Cumhuriyet dönemi", "metin": "Hilafetin kaldırılmasının ardından saray devlete geçti; Atatürk İstanbul'a geldiğinde burada kaldı ve yabancı konukları burada ağırladı."},
+      {"yil": "1938", "baslik": "Atatürk'ün vefatı", "metin": "Atatürk, 10 Kasım 1938'de sarayın kendisine ayrılan odasında hayatını kaybetti."},
+      {"yil": "1984", "baslik": "Müze", "metin": "Saray, müze olarak ziyaretçilere açıldı."}
+    ],
+    "mimari": {
+      "metin": "Saray, Barok, Rokoko ve Neoklasik öğeleri Osmanlı plan anlayışıyla birleştiren eklektik bir yapıdır. Denize paralel uzanan simetrik cephesi, mermer süslemeleri ve zengin iç dekorasyonuyla 19. yüzyıl Osmanlı mimarisinin en görkemli örneğidir.",
+      "ozellikler": [
+        {"baslik": "Muayede Salonu", "metin": "Yaklaşık 36 metre yüksekliğindeki kubbesinden 4,5 ton ağırlığındaki kristal avize sarkar."},
+        {"baslik": "Kristal Merdiven", "metin": "Kristal korkuluklu çift kollu merdiven, sarayın tören girişinden üst kata çıkışı sağlar."},
+        {"baslik": "Altın varak", "metin": "Tavanların süslemesinde tonlarca altın varak kullanılmıştır."},
+        {"baslik": "Deniz cephesi", "metin": "Sarayın uzun ve simetrik cephesi, Boğaz'dan bakıldığında İstanbul silüetinin en tanınan görüntülerindendir."}
+      ]
+    }
+  },
+  "selimiye": {
+    "ad": "Selimiye Camii",
+    "sehir": "Edirne",
+    "yer": "Edirne Merkez, Edirne",
+    "donem": "1569–1575",
+    "koordinat": [41.6778, 26.5594],
+    "ozet": "Sultan II. Selim'in yaptırdığı, Mimar Sinan'ın 'ustalık eserim' dediği cami. Tek büyük kubbesi ve ince uzun dört minaresiyle Osmanlı mimarisinin zirvesi kabul edilir.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "1569–1575"},
+      {"etiket": "Mimar", "deger": "Mimar Sinan"},
+      {"etiket": "Kubbe çapı", "deger": "Yaklaşık 31,3 m"},
+      {"etiket": "UNESCO", "deger": "2011"}
+    ],
+    "genel": [
+      "Selimiye Camii, Mimar Sinan'ın seksen yaşlarındayken tamamladığı ve kendi eserleri arasında en başarılısı saydığı yapıdır. Edirne'nin en yüksek tepesinde yer aldığı için şehrin hemen her noktasından görülür.",
+      "Cami; medreseler, sıbyan mektebi ve arastadan oluşan bir külliyenin merkezindedir. Külliyesiyle birlikte 2011'de UNESCO Dünya Mirası Listesi'ne alınmıştır."
+    ],
+    "ilginc": "Müezzin mahfilinin altındaki mermer sütunda ters işlenmiş bir lale motifi vardır. Rivayete göre caminin arsasında lale bahçesi bulunan bir kişi, toprağını vermek istememiş; ters lale bu hikâyenin hatırasıdır.",
+    "tarihce": [
+      {"yil": "1569", "baslik": "Temel atma", "metin": "II. Selim'in emriyle Mimar Sinan caminin yapımına başladı."},
+      {"yil": "1574", "baslik": "II. Selim'in ölümü", "metin": "Camiyi yaptıran padişah, yapının tamamlandığını göremeden hayatını kaybetti."},
+      {"yil": "1575", "baslik": "Açılış", "metin": "Cami 14 Mart 1575'te ibadete açıldı."},
+      {"yil": "1913", "baslik": "Balkan Savaşı", "metin": "Edirne kuşatması sırasında kubbe top atışıyla hasar gördü."},
+      {"yil": "2011", "baslik": "UNESCO", "metin": "Selimiye Camii ve Külliyesi, UNESCO Dünya Mirası Listesi'ne alındı."}
+    ],
+    "mimari": {
+      "metin": "Mimar Sinan, Selimiye'de iç mekânı yarım kubbelerle bölmeden tek bir büyük kubbenin altında toplamıştır. Kubbe sekiz büyük ayağa oturur; çevredeki çok sayıda pencere, iç mekânın gün boyu aydınlık kalmasını sağlar.",
+      "ozellikler": [
+        {"baslik": "Tek kubbe", "metin": "Yaklaşık 31 metre çapındaki kubbe, iç mekânın tamamını kesintisiz bir alan olarak örter."},
+        {"baslik": "Sekiz ayak", "metin": "Kubbenin yükü sekiz büyük ayağa dağıtılarak duvarlar inceltilmiş ve bol pencere açılabilmiştir."},
+        {"baslik": "Dört minare", "metin": "Üçer şerefeli ince uzun minareler, Osmanlı'nın en yüksek minareleri arasındadır."},
+        {"baslik": "Müezzin mahfili", "metin": "Kubbenin tam altındaki mermer mahfil, caminin merkezini vurgular."}
+      ]
+    }
+  },
+  "aspendos": {
+    "ad": "Aspendos Antik Tiyatrosu",
+    "sehir": "Antalya",
+    "yer": "Belkıs, Serik, Antalya",
+    "donem": "MS 2. yüzyıl",
+    "koordinat": [36.9389, 31.1722],
+    "ozet": "Roma döneminde Aspendos antik kentinde inşa edilen ve günümüze en iyi korunarak ulaşan antik tiyatrolardan biri. Sahne binası neredeyse eksiksiz ayaktadır.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "MS 161–180"},
+      {"etiket": "Mimar", "deger": "Zenon"},
+      {"etiket": "Çap", "deger": "96 m"},
+      {"etiket": "Kapasite", "deger": "Yaklaşık 7.000–15.000 kişi"}
+    ],
+    "genel": [
+      "Tiyatro, Roma İmparatoru Marcus Aurelius döneminde iki kardeş tarafından yaptırılarak şehre hediye edilmiştir. Mimarı, Aspendoslu Zenon'dur.",
+      "Yaklaşık 1.800 yıllık olmasına rağmen hâlâ kullanılan tiyatroda bugün opera, bale ve konserler düzenlenir. Yazın yapılan Aspendos Uluslararası Opera ve Bale Festivali, binlerce izleyiciyi ağırlar."
+    ],
+    "ilginc": "Tiyatronun bu kadar sağlam kalmasının bir nedeni, Selçuklular döneminde kervansaray ve saray olarak kullanılıp onarılmasıdır.",
+    "tarihce": [
+      {"yil": "MS 161–180", "baslik": "İnşaat", "metin": "Marcus Aurelius döneminde mimar Zenon tarafından yapıldı ve şehrin tanrılarına ile imparatorluk ailesine adandı."},
+      {"yil": "13. yüzyıl", "baslik": "Selçuklu dönemi", "metin": "Anadolu Selçukluları sahne binasını onararak kervansaray ve saray olarak kullandı."},
+      {"yil": "20. yüzyıl", "baslik": "Yeniden sahne", "metin": "Tiyatro, onarımların ardından yeniden gösterilere açıldı."},
+      {"yil": "1994", "baslik": "Festival", "metin": "Aspendos Uluslararası Opera ve Bale Festivali düzenlenmeye başlandı."}
+    ],
+    "mimari": {
+      "metin": "Tiyatro, Roma tiyatro mimarisinin bütün öğelerini bir arada gösterir. Oturma basamakları kısmen tepe yamacına yaslanır; karşısında iki katlı, süslemeli sahne binası yükselir. Yapının en üstünde, oturma bölümünü çevreleyen kemerli bir galeri bulunur.",
+      "ozellikler": [
+        {"baslik": "Sahne binası", "metin": "İki katlı sahne binasının iç cephesi sütunlar ve nişlerle süslenmiştir; tiyatronun en dikkat çekici bölümüdür."},
+        {"baslik": "Oturma bölümü", "metin": "Yaklaşık 96 metre çapındaki yarım daire biçimli bölüm, binlerce izleyiciyi alır."},
+        {"baslik": "Kemerli galeri", "metin": "En üst sıraların arkasındaki kemerli galeri, yapıyı çevreleyen bir taç gibidir."},
+        {"baslik": "Akustik", "metin": "Sahnede konuşulan sözler en üst sıralardan bile rahatça duyulabilir."}
+      ]
+    }
+  },
+  "mevlana": {
+    "ad": "Mevlana Türbesi",
+    "sehir": "Konya",
+    "yer": "Aziziye, Karatay, Konya",
+    "donem": "1274",
+    "koordinat": [37.8708, 32.5048],
+    "ozet": "Mevlana Celaleddin Rumi'nin mezarının bulunduğu, turkuaz çinili Yeşil Kubbe'siyle tanınan türbe ve dergâh. Bugün Mevlana Müzesi olarak ziyaret edilir.",
+    "bilgiler": [
+      {"etiket": "Yapım", "deger": "1274"},
+      {"etiket": "Mimar", "deger": "Tebrizli Bedreddin"},
+      {"etiket": "Yeşil Kubbe", "deger": "Yaklaşık 25 m"},
+      {"etiket": "Bugün", "deger": "Mevlana Müzesi"}
+    ],
+    "genel": [
+      "Mevlana'nın 17 Aralık 1273'teki vefatının ardından oğlu Sultan Veled'in izniyle mezarının üzerine türbe yapılmıştır. Türbe zamanla eklenen semahane, mescit ve derviş hücreleriyle Mevlevîliğin merkezi olan büyük bir dergâha dönüşmüştür.",
+      "Tekke ve zaviyelerin kapatılmasının ardından dergâh 1927'de müze olarak açılmıştır. Bugün Türkiye'nin en çok ziyaret edilen müzelerinden biridir."
+    ],
+    "ilginc": "Mevlana ölüm gününü 'düğün gecesi' anlamına gelen Şeb-i Arus olarak görürdü. Bu yüzden her yıl aralık ayında Konya'da Şeb-i Arus törenleri düzenlenir.",
+    "tarihce": [
+      {"yil": "1273", "baslik": "Mevlana'nın vefatı", "metin": "Mevlana Celaleddin Rumi, 17 Aralık 1273'te Konya'da hayatını kaybetti."},
+      {"yil": "1274", "baslik": "Türbenin yapımı", "metin": "Mezarın üzerine Tebrizli Bedreddin'e Yeşil Kubbe olarak bilinen türbe yaptırıldı."},
+      {"yil": "15.–16. yüzyıl", "baslik": "Genişleme", "metin": "Karamanoğulları ve Osmanlılar döneminde eklenen yapılarla dergâh genişledi."},
+      {"yil": "1927", "baslik": "Müze", "metin": "Dergâh, 2 Mart 1927'de müze olarak ziyarete açıldı."},
+      {"yil": "1954", "baslik": "Mevlana Müzesi", "metin": "Müze resmî olarak Mevlana Müzesi adını aldı."}
+    ],
+    "mimari": {
+      "metin": "Türbe, dört fil ayağı üzerine oturan dilimli bir gövde ve onu örten turkuaz çinili sivri bir külahtan oluşur. Çevresindeki semahane, mescit, mutfak ve derviş hücreleri, bir Mevlevî dergâhının yaşam düzenini bugün de yansıtır.",
+      "ozellikler": [
+        {"baslik": "Yeşil Kubbe", "metin": "Turkuaz çinilerle kaplı külah, yapıya Kubbe-i Hadra yani Yeşil Kubbe adını vermiştir."},
+        {"baslik": "Semahane", "metin": "Mevlevîlerin sema ayinini yaptığı salon, bugün müzenin en önemli bölümlerindendir."},
+        {"baslik": "Derviş hücreleri", "metin": "Avlunun çevresindeki küçük odalar, dervişlerin yaşadığı ve eğitim gördüğü yerlerdi."},
+        {"baslik": "Matbah", "metin": "Dergâhın mutfağı, Mevlevî eğitiminin başladığı yer olarak ayrı bir öneme sahiptir."}
+      ]
+    }
   }
 }
