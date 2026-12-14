@@ -4,16 +4,19 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.SystemClock
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import com.buse.anitrehberi.databinding.ActivityMainBinding
+import com.buse.anitrehberi.tanima.Tanima
 import com.buse.anitrehberi.veri.AnitDeposu
 import java.io.File
 
@@ -32,7 +35,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val acilis = installSplashScreen()
         super.onCreate(savedInstanceState)
+        val baslangic = SystemClock.uptimeMillis()
+        acilis.setKeepOnScreenCondition { SystemClock.uptimeMillis() - baslangic < 900 }
+        Thread { runCatching { Tanima.onYukle(applicationContext) } }.start()
+
         enableEdgeToEdge()
         baglama = ActivityMainBinding.inflate(layoutInflater)
         setContentView(baglama.root)

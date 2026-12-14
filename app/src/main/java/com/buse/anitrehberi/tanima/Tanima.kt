@@ -44,6 +44,12 @@ object Tanima {
         Log.d("Tanima", "referans=${liste.size} nokta=${noktalar.size} puanlar=$puanlar")
         val enIyi = puanlar.maxByOrNull { it.value } ?: return null
         return Sonuc(enIyi.key, enIyi.value).takeIf { it.inlier >= ESIK }
+
+    }
+
+    @Synchronized
+    fun onYukle(context: Context) {
+        if (referanslar == null) referanslar = hazirla(context.applicationContext)
     }
 
     private fun hazirla(context: Context): List<Referans> {

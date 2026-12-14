@@ -13,6 +13,7 @@
         android:theme="@style/Theme.AnitRehberi">
         <activity
             android:name=".MainActivity"
+            android:theme="@style/Theme.AnitRehberi.Acilis"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
