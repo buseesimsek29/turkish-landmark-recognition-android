@@ -18,14 +18,14 @@ Mobil Programlama dersi projesidir. Aynı konunun görüntü işleme tarafı (OR
 
 ## Tanınabilen anıtlar
 
-Anıtkabir, Ayasofya, Celsus Kütüphanesi, Galata Kulesi, Kız Kulesi, Nemrut Dağı, Sultanahmet Camii, Sümela Manastırı
+Anıtkabir, Aspendos Antik Tiyatrosu, Ayasofya, Celsus Kütüphanesi, Dolmabahçe Sarayı, Galata Kulesi, Kız Kulesi, Mevlana Türbesi, Nemrut Dağı, Selimiye Camii, Sultanahmet Camii, Sümela Manastırı
 
 ## Nasıl çalışır
 
 1. Fotoğraf, en uzun kenarı 1024 piksel olacak şekilde küçültülür ve griye çevrilir.
 2. CLAHE ile kontrast dengelenir, bilateral filtreyle gürültü azaltılır.
 3. ORB ile en fazla 2000 anahtar nokta ve ikili tanımlayıcı çıkarılır.
-4. Tanımlayıcılar 80 referans fotoğrafla (anıt başına 10) Hamming mesafesine göre eşleştirilir, Lowe oran testi (0,75) uygulanır.
+4.12 anıtın referans fotoğraflarıyla Hamming mesafesine göre eşleştirilir, Lowe oran testi (0,75) uygulanır.
 5. Kalan eşleşmelerle RANSAC homografisi hesaplanır ve geometrik olarak tutarlı eşleşmeler (inlier) sayılır.
 6. En çok inlier alan anıt seçilir. Puan 10'un altındaysa fotoğraf "tanınamadı" olarak işaretlenir.
 
@@ -52,7 +52,7 @@ Kotlin · XML Views ve ViewBinding · Material 3 · OpenCV 4.13 · Room 2.8 ve K
 app/src/main/
 ├── assets/
 │   ├── anitlar.json
-│   └── referans/              8 anıt, anıt başına 10 referans fotoğraf
+│   └── referans/              12 anıtın referans fotoğrafları
 ├── java/com/buse/anitrehberi/
 │   ├── MainActivity.kt        ana ekran, kamera ve galeri
 │   ├── DetayActivity.kt       tanıma sonucu ve anıt detayı
